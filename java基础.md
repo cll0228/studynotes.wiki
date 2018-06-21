@@ -1,5 +1,9 @@
 # 1. 基础知识：
 ### 1. 集合类：List和Set比较，各自的子类比较（ArrayList，Vector，LinkedLIST，HashSet，TreeSet）
+* list和set都是集合接口
+* List允许存储重复值，Set不允许存储重复值
+* ArrayList是基于数组实现的，数组有角标，查询遍历比较快，空间存储是连续的，所以增删改效率比较地，反之LinkedList是基于链表
+实现的，而链表空间存储是散列的，所以增删改效果比较好
 ### 2. HashMap的底层实现，ConcurrentHashMap的底层实现
 ### 3. 如何实现hashMap的顺序存取，可以参考LinkedHashMap的底层实现
 ### 4. HashTable和ConcurrentHashMap的区别
