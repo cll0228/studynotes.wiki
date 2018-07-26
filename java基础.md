@@ -28,6 +28,36 @@ newSize = oldSize+(oldSize>>1)的方法扩容
 * ConcurrentHashMap实现了一个分段锁的概念，将entry数组分成一段一段，分别对每一段加一个锁对象，效率高
 * 总结当数据量小的时候，hashTable和ConcurrentHashMap效率相差不大，但是当数据量比较大的时候，hashTable使用单纯的put和get方法加锁，效率会很低，ConcurrentHashMap只对操作数据中的一部分加锁，无论数据量多大，其效率都会很高
 ### 5. String，StringBuffer，StringBuilder的区别
+* String是字符串常量，一旦创建就不会更改，
+`1 String str="abc";
+2 System.out.println(str);
+3 str=str+"de";
+4 System.out.println(str);`
+代码中其实第三步的时候，原来的str被gc了，从新创建了str常量，所以String效率会很低，即对String类型的修改其实是一个对象的创建和对另一个对象回收的过程，
+* 而StringBuffer和StringBuilder是变量，可以直接修改，因此效率会很高
+* `long start = System.currentTimeMillis();
+        for (int i = 0; i < 100000; i++) {
+            String str = "abc";
+             str = str + "abc";
+        }
+        long end = System.currentTimeMillis();
+        System.out.println("String:" + (end - start));
+
+        start = System.currentTimeMillis();
+        for (int i = 0; i < 100000; i++) {
+            StringBuffer sb = new StringBuffer();
+            sb.append("abc").append("aaa");
+        }
+
+        end = System.currentTimeMillis();
+        System.out.println("StringBuffer:" + (end - start));`
+> 可以看出StringBuffer的效率会比String的效率高一些
+* 线程安全：StringBuffer是线程安全的，StringBuilder是非线程安全的
+> 如果一个StringBuffer对象在字符串缓冲区被多个线程使用时，StringBuffer中很多方法可以带有synchronized关键字，所以可以保证线程是安全的，但StringBuilder的方法则没有该关键字，所以不能保证线程安全，有可能会出现一些错误的操作。所以如果要进行的操作是多线程的，那么就要使用StringBuffer，但是在单线程的情况下，还是建议使用速度比较快的StringBuilder。
+*总结一下
+　　String：适用于少量的字符串操作的情况
+　　StringBuilder：适用于单线程下在字符缓冲区进行大量操作的情况
+　　StringBuffer：适用多线程下在字符缓冲区进行大量操作的情况
 ### 6. Object的方法有哪些，比如wait方法，为什么会有
 ### 7. wait和sleep的区别，必须理解
 ### 8. jvm的内存结构，jvm的算法
