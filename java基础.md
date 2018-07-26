@@ -35,6 +35,7 @@ newSize = oldSize+(oldSize>>1)的方法扩容
 4 System.out.println(str);`
 代码中其实第三步的时候，原来的str被gc了，从新创建了str常量，所以String效率会很低，即对String类型的修改其实是一个对象的创建和对另一个对象回收的过程，
 * 而StringBuffer和StringBuilder是变量，可以直接修改，因此效率会很高
+
 `long start = System.currentTimeMillis();
         for (int i = 0; i < 100000; i++) {
             String str = "abc";
