@@ -16,6 +16,13 @@ newSize = oldSize+(oldSize>>1)的方法扩容
     说到这里，我们再回头看一下hashmap中默认的数组大小是多少，查看源代码可以得知是16，为什么是16，而不是15，也不是20呢，看到上面annegu的解释之后我们就清楚了吧，显然是因为16是2的整数次幂的原因，在小数据量的情况下16比15和20更能减少key之间的碰撞，而加快查询的效率。
 >  currentHashMap:HashTable容器在竞争激烈的并发环境下表现出效率低下的原因，是因为所有访问HashTable的线程都必须竞争同一把锁，那假如容器里有多把锁，每一把锁用于锁容器其中一部分数据，那么当多线程访问容器里不同数据段的数据时，线程间就不会存在锁竞争，从而可以有效的提高并发访问效率，这就是ConcurrentHashMap所使用的锁分段技术，首先将数据分成一段一段的存储，然后给每一段数据配一把锁，当一个线程占用锁访问其中一个段数据的时候，其他段的数据也能被其他线程访问。
 ### 3. 如何实现hashMap的顺序存取，可以参考LinkedHashMap的底层实现
+* 归功于LinkedHashMap中的一个数据结构—Entry header了，header是一个双向链表中的首节点，该双向链表保存了entry插入的顺序，在迭代时，实际上是在迭代该双向链表。每次调用put()方法时，第一步和HashMap的put()方法一致，第二步就是将该元素的before节点指向header的before节点，after节点指向header，将header的before节点指向该元素，以完成双向链表的记录顺序。
+* 构造函数和HashMap的基本一致，只是多了将accessOrder设为false的操作；而且可以将一个HashMap的对象强转为LinkedHashMap的对象。 
+而且，LinkedHashMap重写了父类的钩子函数–init()，将双向链表的头结点初始化，并将其before、after节点指向了自己，其实就是对双向链表进行初始化。
+* 打开LinkedHashMap的源码，Ctrl+O,输入put，你会惊奇的发现这个类里面并没有put方法，说明LinkedHashMap没有重写父类的put()方法，只是继承了父类的put()方法。那么问题来了，如果没有重写put()方法，LinkedHashMap是如何在插入数据时将数据记录到双向链表中的呢？
+  答案是：LinkedHashMap重写了父类的addEntry()和createEntry()方法，并在createEntry()方法中将元素插入到双向链表的尾部。
+* LikedHashMap重写了父类的get()方法,第一步调用父类的getEntry()方法，获取到相应的entry元素，第二步调用重写的recordAccess()方法，来记录访问顺序；
+* LinkedHashMap作为HashMap的子类，其实现方式十分相似，区别在于，LinkedHashMap可以保证迭代顺序和插入顺序的一致，当你发现从数据库里读取的数据和返回的数据顺序不一致时 就要考虑使用LinkedHashMap了。
 ### 4. HashTable和ConcurrentHashMap的区别
 ### 5. String，StringBuffer，StringBuilder的区别
 ### 6. Object的方法有哪些，比如wait方法，为什么会有
