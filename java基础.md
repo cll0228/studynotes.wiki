@@ -54,11 +54,9 @@ newSize = oldSize+(oldSize>>1)的方法扩容
 > 可以看出StringBuffer的效率会比String的效率高一些
 * 线程安全：StringBuffer是线程安全的，StringBuilder是非线程安全的
 > 如果一个StringBuffer对象在字符串缓冲区被多个线程使用时，StringBuffer中很多方法可以带有synchronized关键字，所以可以保证线程是安全的，但StringBuilder的方法则没有该关键字，所以不能保证线程安全，有可能会出现一些错误的操作。所以如果要进行的操作是多线程的，那么就要使用StringBuffer，但是在单线程的情况下，还是建议使用速度比较快的StringBuilder。
-*总结一下
-　　String：适用于少量的字符串操作的情况
-　　StringBuilder：适用于单线程下在字符缓冲区进行大量操作的情况
-　　StringBuffer：适用多线程下在字符缓冲区进行大量操作的情况
+* 总结一下：String：适用于少量的字符串操作的情况，StringBuilder：适用于单线程下在字符缓冲区进行大量操作的情况，StringBuffer：适用多线程下在字符缓冲区进行大量操作的情况
 ### 6. Object的方法有哪些，比如wait方法，为什么会有
+* hashCode、getClass、equals、toString、notify、notifyAll、wait、clone、finalize、registerNatives
 ### 7. wait和sleep的区别，必须理解
 ### 8. jvm的内存结构，jvm的算法
 ### 9. 强引用，软引用和弱引用的区别
