@@ -24,6 +24,9 @@ newSize = oldSize+(oldSize>>1)的方法扩容
 * LikedHashMap重写了父类的get()方法,第一步调用父类的getEntry()方法，获取到相应的entry元素，第二步调用重写的recordAccess()方法，来记录访问顺序；
 * LinkedHashMap作为HashMap的子类，其实现方式十分相似，区别在于，LinkedHashMap可以保证迭代顺序和插入顺序的一致，当你发现从数据库里读取的数据和返回的数据顺序不一致时 就要考虑使用LinkedHashMap了。
 ### 4. HashTable和ConcurrentHashMap的区别
+* hashTable是单纯的对put和get方法加锁，效率底
+* ConcurrentHashMap实现了一个分段锁的概念，将entry数组分成一段一段，分别对每一段加一个锁对象，效率高
+* 总结当数据量小的时候，hashTable和ConcurrentHashMap效率相差不大，但是当数据量比较大的时候，hashTable使用单纯的put和get方法加锁，效率会很低，ConcurrentHashMap只对操作数据中的一部分加锁，无论数据量多大，其效率都会很高
 ### 5. String，StringBuffer，StringBuilder的区别
 ### 6. Object的方法有哪些，比如wait方法，为什么会有
 ### 7. wait和sleep的区别，必须理解
