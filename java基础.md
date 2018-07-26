@@ -28,14 +28,14 @@ newSize = oldSize+(oldSize>>1)的方法扩容
 * ConcurrentHashMap实现了一个分段锁的概念，将entry数组分成一段一段，分别对每一段加一个锁对象，效率高
 * 总结当数据量小的时候，hashTable和ConcurrentHashMap效率相差不大，但是当数据量比较大的时候，hashTable使用单纯的put和get方法加锁，效率会很低，ConcurrentHashMap只对操作数据中的一部分加锁，无论数据量多大，其效率都会很高
 ### 5. String，StringBuffer，StringBuilder的区别
-* String是字符串常量，一旦创建就不会更改，
+* String是字符串常量，一旦创建就不会更改
 `1 String str="abc";
 2 System.out.println(str);
 3 str=str+"de";
 4 System.out.println(str);`
 代码中其实第三步的时候，原来的str被gc了，从新创建了str常量，所以String效率会很低，即对String类型的修改其实是一个对象的创建和对另一个对象回收的过程，
 * 而StringBuffer和StringBuilder是变量，可以直接修改，因此效率会很高
-* `long start = System.currentTimeMillis();
+`long start = System.currentTimeMillis();
         for (int i = 0; i < 100000; i++) {
             String str = "abc";
              str = str + "abc";
@@ -57,6 +57,7 @@ newSize = oldSize+(oldSize>>1)的方法扩容
 * 总结一下：String：适用于少量的字符串操作的情况，StringBuilder：适用于单线程下在字符缓冲区进行大量操作的情况，StringBuffer：适用多线程下在字符缓冲区进行大量操作的情况
 ### 6. Object的方法有哪些，比如wait方法，为什么会有
 * hashCode、getClass、equals、toString、notify、notifyAll、wait、clone、finalize、registerNatives
+
 ### 7. wait和sleep的区别，必须理解
 ### 8. jvm的内存结构，jvm的算法
 ### 9. 强引用，软引用和弱引用的区别
