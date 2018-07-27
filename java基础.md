@@ -60,6 +60,10 @@ newSize = oldSize+(oldSize>>1)的方法扩容
 * hashCode、getClass、equals、toString、notify、notifyAll、wait、clone、finalize、registerNatives
 > Object是所有类的超类，任何一个对象都有hashcode方法，equals，任意一个对象都可以作为锁，所有有wait，notify，都可以返回运行时类型，所以有getClass
 ### 7. wait和sleep的区别，必须理解
+* wait是属于Object类的，sleep是Thread类的。
+* sleep是让执行线程进入休眠状态，发生在单个线程之间，而wait是发生在两个线程之间的，等待另一个线程释放锁对象
+*sleep() 和 wait() 的区别就是 调用sleep方法的线程不会释放对象锁，而调用wait() 方法会释放对象锁
+wait等待即释放锁，其它线程可以将他唤醒，而sleep，不会释放锁，其它线程必须等待其sleep完成才能获取锁
 ### 8. jvm的内存结构，jvm的算法
 ### 9. 强引用，软引用和弱引用的区别
 ### 10. 数组在内存中如何分配
