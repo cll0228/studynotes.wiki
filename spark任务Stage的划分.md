@@ -11,6 +11,9 @@
 > org.apache.spark.schedule.DAGScheduler#submitJob
 > org.apache.spark.schedule.DAGSchedulerEventProcessActor#receive(Jobsubmitted)
 > org.apache.spark.schedule.DAGScheduler#handlerJobSubmitted
+
+***
+
 ![a'a](https://github.com/cll0228/pic/blob/master/stage.png)
 * handlerJobSubmitted会开始stage的划分。划分从RDD G的依赖开始，G依赖于两个RDD，一个是B，一个是F。对于先处理哪个，这个是随机的，假设先处理B，由于到RDD B的依赖是窄依赖，因此G和B可以划分到一个stage（即stage3）。再处理F，由于这个是宽依赖，所以这个划分成不同的stage，即stage2和stage3，其中F所在的stage是G所在的stage3的parent stage。
 * 接下来处理B，由于到A是宽依赖，因为它们属于不同的stage（1和3）。这样B和G同属于stage3，而这个stage直接的parent stage有两个，就是A和F，他们分别属于stage1和stage3
@@ -24,8 +27,8 @@
 
 newStage会获取当前的Stage的parent stage，然后创建当前的stage
 
-`val parentStages = getParentStages(rdd,jobId)
-val id = newStageId,getAndIncrement()
-val stage = new Stage(id,rdd,numTasks,shuffleDep,ParentStages,jobId,callSite)`
+`val parentStages = getParentStages(rdd,jobId)`  
+`val id = newStageId,getAndIncrement()`  
+`val stage = new Stage(id,rdd,numTasks,shuffleDep,ParentStages,jobId,callSite)`
 
 通过调用getParentStages，图中stage1和stage2就会被创建出来，然后根据它们来创建stage3
