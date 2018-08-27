@@ -1,0 +1,5 @@
+1. 用户提交的任务（job）最终会调用DAGScheduler的runJob方法，接着调用submitJob方法，
+1. submitJob首先会为这个job生成一个JobID,并且生成了一个JobWaiter的实例，来监听Job的执行情况
+1. JobWaiter会监听Job的执行状态，而Job是由多个task组成，因此Job只有所有task都执行成功，才能标记完成；任意一个task失败都会标记这个job执行失败，这是DAGScheduler通过org.apache.spark.scheduler.JobWaiter#jobFailed方法实现的
+1. 最后DAGScheduler会向eventProcessActor提交该Job，
+1. eventProcessActor最终会调用org.apache.spark.scheduler.DAGScheduler#handleJobSubmitted来处理这次提交的job。
