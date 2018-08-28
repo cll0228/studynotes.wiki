@@ -31,4 +31,8 @@ newStage会获取当前的Stage的parent stage，然后创建当前的stage
 `val id = newStageId,getAndIncrement()`  
 `val stage = new Stage(id,rdd,numTasks,shuffleDep,ParentStages,jobId,callSite)`
 
-通过调用getParentStages，图中stage1和stage2就会被创建出来，然后根据它们来创建stage3
+通过调用getParentStages，图中stage1和stage2就会被创建出来，然后根据它们来创建stage3。  
+  getParentStages是划分stage的核心实现，它负责生成当前RDD所在的stage的parent stage，实现原理是每次遇到一个shuffleDependency，即宽依赖，就会生成一个parent stage。  
+  其中getShuffleMapStage就是获取ShuffleDependency所依赖的stage，如果没有就创建新的Stage  
+  registerShuffleDenpendencies，负责确认该stage的parent stage是否已经生成，如果没有则生成他们，另外一个是newOrUseStage,它也是生成一个stage，不过如果这个stage已经存在，那么将恢复这个stage的结果，从而避免了重复计算。  
+  
