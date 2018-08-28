@@ -28,22 +28,25 @@ newSize = oldSize+(oldSize>>1)的方法扩容
 * ConcurrentHashMap实现了一个分段锁的概念，将entry数组分成一段一段，分别对每一段加一个锁对象，效率高
 * 总结当数据量小的时候，hashTable和ConcurrentHashMap效率相差不大，但是当数据量比较大的时候，hashTable使用单纯的put和get方法加锁，效率会很低，ConcurrentHashMap只对操作数据中的一部分加锁，无论数据量多大，其效率都会很高
 ### 5. String，StringBuffer，StringBuilder的区别
-* String是字符串常量，一旦创建就不会更改
-`1 String str="abc";
-2 System.out.println(str);
-3 str=str+"de";
-4 System.out.println(str);`
-代码中其实第三步的时候，原来的str被gc了，从新创建了str常量，所以String效率会很低，即对String类型的修改其实是一个对象的创建和对另一个对象回收的过程，
-* 而StringBuffer和StringBuilder是变量，可以直接修改，因此效率会很高
-`long start = System.currentTimeMillis();
-        for (int i = 0; i < 100000; i++) {
-            String str = "abc";
-             str = str + "abc";
-        }
-        long end = System.currentTimeMillis();
-        System.out.println("String:" + (end - start));
+* String是字符串常量，一旦创建就不会更改  
 
-        start = System.currentTimeMillis();
+`1 String str="abc";  
+2 System.out.println(str);  
+3 str=str+"de";  
+4 System.out.println(str);`  
+
+代码中其实第三步的时候，原来的str被gc了，从新创建了str常量，所以String效率会很低，即对String类型的修改其实是一个对象的创建和对另一个对象回收的过程，
+* 而StringBuffer和StringBuilder是变量，可以直接修改，因此效率会很高  
+
+`long start = System.currentTimeMillis();  
+        for (int i = 0; i < 100000; i++) {  
+            String str = "abc";  
+             str = str + "abc";  
+        }  
+        long end = System.currentTimeMillis();  
+        System.out.println("String:" + (end - start));`  
+
+       `start = System.currentTimeMillis();
         for (int i = 0; i < 100000; i++) {
             StringBuffer sb = new StringBuffer();
             sb.append("abc").append("aaa");
