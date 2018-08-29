@@ -122,9 +122,36 @@ Java虚拟机规范对这个区域的限制非常宽松，除了和Java堆一样
 ### 9. 强引用，软引用和弱引用的区别
 
 ### 10. 数组在内存中如何分配
+> 比如创建一个指定大小int类型的数组，new的部分在堆内存中分配一块内存空间，给定一个默认值0（类型的默认值如下），并分配一个内存地址指定栈中的int[] arr局部变量，当给arr[0]赋值的时候，将默认值成替换成给定的值。  
+`每个变量都有默认值
+            byte，short, int ,long    0
+        float, double,  0.0
+        char  ' \u0000'   ----空字符
+        boolean       false
+        引用类型  null`
+`参考链接https://blog.csdn.net/lcl19970203/article/details/54428358`
 ### 11. 用过哪些设计模式，手写一个（除单利模式外）
-### 12. springmvc的核心是什么，请求的流程是怎么处理的，控制反转是怎么实现的
+spring工厂模式
+### 12. springmvc的核心是什么，请求的流程是怎么处理的
+前端控制器dispatchservlet
+ 1. 用户向服务器发送请求，请求被Spring 前端控制Servelt DispatcherServlet捕获；  
+ 2. DispatcherServlet对请求URL进行解析，得到请求资源标识符（URI）。然后根据该URI，调用HandlerMapping获得该Handler配置的所有相关的 
+    对象（包括Handler对象以及Handler对象对应的拦截器），最后以HandlerExecutionChain对象的形式返回；  
+ 3. DispatcherServlet 根据获得的Handler，选择一个合适的HandlerAdapter。（附注：如果成功获得HandlerAdapter后，此时将开始执行拦截器 
+    的preHandler(...)方法）  
+ 4.  提取Request中的模型数据，填充Handler入参，开始执行Handler（Controller)。 在填充Handler的入参过程中，根据你的配置，Spring将帮 
+    你做一些额外的工作：  
+      HttpMessageConveter： 将请求消息（如Json、xml等数据）转换成一个对象，将对象转换为指定的响应信息  
+      数据转换：对请求消息进行数据转换。如String转换成Integer、Double等  
+      数据根式化：对请求消息进行数据格式化。 如将字符串转换成格式化数字或格式化日期等  
+      数据验证： 验证数据的有效性（长度、格式等），验证结果存储到BindingResult或Error中  
+5.  Handler执行完成后，向DispatcherServlet 返回一个ModelAndView对象；  
+6.  根据返回的ModelAndView，选择一个适合的ViewResolver（必须是已经注册到Spring容器中的ViewResolver)返回给DispatcherServlet ；  
+7. ViewResolver 结合Model和View，来渲染视图  
+8. 将渲染结果返回给客户端。  
+`参考链接https://blog.csdn.net/liangzi_lucky/article/details/52459378`
 ### 13. spring里面的aop的原理是什么
+基于动态代理去实现的，在不改变源代码的情况的，对现有的类进行方法增加，也就是拓展了类的现有方法
 ### 14. mybatis如何处理结果集
 ### 15. java的多态表现在那里
 ### 16. 接口有什么作用
