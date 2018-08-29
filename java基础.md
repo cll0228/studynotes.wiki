@@ -30,11 +30,10 @@ newSize = oldSize+(oldSize>>1)的方法扩容
 ### 5. String，StringBuffer，StringBuilder的区别
 * String是字符串常量，一旦创建就不会更改  
 
-`1 String str="abc";  
-2 System.out.println(str);  
-3 str=str+"de";  
-4 System.out.println(str);`  
-
+   `   1 String str="abc";  
+    2 System.out.println(str);  
+    3 str=str+"de";  
+    4 System.out.println(str);`  
 代码中其实第三步的时候，原来的str被gc了，从新创建了str常量，所以String效率会很低，即对String类型的修改其实是一个对象的创建和对另一个对象回收的过程，
 * 而StringBuffer和StringBuilder是变量，可以直接修改，因此效率会很高  
 
@@ -165,4 +164,35 @@ https是在http上加入了加密操作，已安全为目标的http通道，简�
 ### 22. 说说tcp三次握手，四次握手
 ### 23. cookie和seesion的区别，分布式环境怎么保存用户状态
 ### 24. 写一段栈溢出，堆溢出的代码
+    `  //堆溢出代码 java.lang.OutOfMemoryError
+    //创建对象时如果没有可以分配的堆内存，JVM就会抛出OutOfMemoryError:java heap space异常。
+    private static void heap() {
+        List<byte[]> list = new LinkedList<byte[]>();
+        int i = 0;
+        while (true) {
+            list.add(new byte[5 * 1024 * 1024 * 1024]);
+            System.out.println("分配次数：" + (++i));
+        }
+    }`
+
+   `//栈溢出代码StackOverflowError，递归调用
+    private static void stack() {
+        int num = 0;
+        sum(num);
+    }
+
+    static int count = 0;
+
+    private static Integer sum(int n) {
+        count++;
+        System.out.println("调用次数：" + count);
+        return sum(n) + 1;
+    }`
 ### 25. ThreadLocal可以用来共享数据吗
+### 26. 同步异步、阻塞、非阻塞
+> 同步是一个线程调用直到等到其返回结果为止，这种状态也称为阻塞  
+> 异步是一个线程调用没有立即得到响应，但是就立即返回了，没有等待这个结果响应，就去干下一件事情，这种状态也称为非阻塞
+> 同步阻塞调用：得不到结果不返回，线程进入阻塞态等待。  
+> 同步非阻塞调用：得不到结果不返回，线程不阻塞一直在CPU运行。  
+> 异步阻塞调用：去到别的线程，让别的线程阻塞起来等待结果，自己不阻塞。  
+> 异步非阻塞调用：去到别的线程，别的线程一直在运行，直到得出结果
